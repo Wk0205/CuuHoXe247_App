@@ -1,0 +1,30 @@
+# Node.js / Backend
+BE/node_modules/
+BE/.env
+BE/uploads/
+npm-debug.log*
+
+# Flutter / Dart
+FE_Flutter/.dart_tool/
+FE_Flutter/.packages
+FE_Flutter/build/
+FE_Flutter/.flutter-plugins
+FE_Flutter/.flutter-plugins-dependencies
+FE_Flutter/android/.gradle/
+FE_Flutter/android/local.properties
+FE_Flutter/android/app/debug/
+FE_Flutter/android/app/profile/
+FE_Flutter/android/app/release/
+FE_Flutter/ios/Pods/
+FE_Flutter/ios/.symlinks/
+FE_Flutter/windows/flutter/ephemeral/
+FE_Flutter/linux/flutter/ephemeral/
+FE_Flutter/macos/Flutter/ephemeral/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+*.docx
+.DS_Store
+Thumbs.db

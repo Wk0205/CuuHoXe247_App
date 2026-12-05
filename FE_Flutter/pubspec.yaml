@@ -1,0 +1,28 @@
+name: cuu_ho_xe_app
+description: "Ứng dụng Mobile Cứu Hộ Xe Máy & Ô Tô 24/7 - Bài tập Tuần 2 (Khởi tạo project & Màn hình đầu tiên)."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.2
+  dio: ^5.8.0+1
+  shared_preferences: ^2.5.2
+  intl: ^0.20.2
+  url_launcher: ^6.3.1
+  google_fonts: ^6.2.1
+  shimmer: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
