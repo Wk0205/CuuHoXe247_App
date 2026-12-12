@@ -8,6 +8,10 @@ import 'package:cuu_ho_xe_app/features/auth/screens/login_screen.dart';
 import 'package:cuu_ho_xe_app/features/auth/screens/register_screen.dart';
 import 'package:cuu_ho_xe_app/features/auth/screens/splash_screen.dart';
 import 'package:cuu_ho_xe_app/features/auth/screens/welcome_screen.dart';
+import 'package:cuu_ho_xe_app/features/customer/customer_shell.dart';
+import 'package:cuu_ho_xe_app/features/customer/history/customer_history_screen.dart';
+import 'package:cuu_ho_xe_app/features/customer/home/customer_home_screen.dart';
+import 'package:cuu_ho_xe_app/features/shared/profile/profile_screen.dart';
 
 Widget _wrapWithApp(Widget child) {
   return ChangeNotifierProvider(
@@ -48,5 +52,35 @@ void main() {
     expect(find.text('Đăng ký tài khoản'), findsOneWidget);
     expect(find.text('Khách hàng'), findsOneWidget);
     expect(find.text('Thợ / Gara'), findsOneWidget);
+  });
+
+  testWidgets('CustomerShell renders 4 bottom navigation tabs', (tester) async {
+    await tester.pumpWidget(_wrapWithApp(const CustomerShell()));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Khám phá'), findsOneWidget);
+    expect(find.text('Xe của tôi'), findsOneWidget);
+    expect(find.text('Lịch sử SOS'), findsOneWidget);
+    expect(find.text('Tài khoản'), findsOneWidget);
+  });
+
+  testWidgets('CustomerHomeScreen renders SOS banner and incident categories', (tester) async {
+    await tester.pumpWidget(_wrapWithApp(const CustomerHomeScreen()));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('GỌI CỨU HỘ NGAY'), findsOneWidget);
+    expect(find.text('Chọn nhanh loại sự cố'), findsOneWidget);
+  });
+
+  testWidgets('CustomerHistoryScreen renders status filters', (tester) async {
+    await tester.pumpWidget(_wrapWithApp(const CustomerHistoryScreen()));
+    expect(find.text('Lịch sử cứu hộ SOS'), findsOneWidget);
+    expect(find.text('Tất cả'), findsOneWidget);
+    expect(find.text('Hoàn thành'), findsOneWidget);
+  });
+
+  testWidgets('ProfileScreen renders profile actions', (tester) async {
+    await tester.pumpWidget(_wrapWithApp(const ProfileScreen()));
+    expect(find.text('Tài khoản của tôi'), findsOneWidget);
+    expect(find.text('Chỉnh sửa hồ sơ cá nhân'), findsOneWidget);
+    expect(find.text('Đổi mật khẩu'), findsOneWidget);
   });
 }

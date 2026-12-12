@@ -1,24 +1,31 @@
-# Ứng dụng Cứu Hộ Xe Máy & Ô Tô 24/7 (Bài tập Tuần 2)
+# Ứng dụng Cứu Hộ Xe Máy & Ô Tô 24/7
 
-## 1. Giới thiệu
-Dự án xây dựng ứng dụng di động hỗ trợ cứu hộ xe máy & ô tô 24/7 kết nối giữa **Khách hàng** và **Thợ cứu hộ / Gara**, sử dụng **Flutter** (Frontend) và **Node.js + Express + MySQL** (Backend).
+Dự án ứng dụng di động hỗ trợ cứu hộ xe máy & ô tô 24/7 kết nối giữa **Khách hàng** và **Thợ cứu hộ / Gara**, sử dụng **Flutter** (Frontend) và **Node.js + Express + MySQL** (Backend).
 
-Trong **Tuần 2 (Bài tập số 2)**, nhóm đã hoàn thành việc khởi tạo cấu trúc project, thiết lập bộ giao diện chuẩn (`AppColors`, `AppTheme`) và xây dựng các màn hình đầu tiên cùng luồng xác thực cơ bản:
-- **Splash Screen (`splash_screen.dart`)**: Màn hình khởi động hiển thị logo, tên thương hiệu *CỨU HỘ 24/7* và trạng thái kiểm tra phiên đăng nhập.
-- **Welcome Screen (`welcome_screen.dart`)**: Màn hình chào mừng giới thiệu tính năng cốt lõi và điều hướng sang Đăng nhập / Đăng ký.
-- **Sign-in Screen (`login_screen.dart`)**: Màn hình đăng nhập bằng Số điện thoại hoặc Email + Mật khẩu, kiểm tra hợp lệ biểu mẫu (validation), hiển thị/ẩn mật khẩu, ghi nhớ đăng nhập.
-- **Sign-up Screen (`register_screen.dart`)**: Màn hình đăng ký tài khoản theo vai trò (*Khách hàng* hoặc *Thợ / Gara* kèm biểu mẫu hồ sơ KYC đối tác).
-- **Backend Auth Starter (`BE/`)**: Khởi tạo Express API (`/api/v1/health`, `/api/v1/auth/register`, `/api/v1/auth/login`, `/api/v1/auth/me`), Sequelize ORM & MySQL (`users`, `rescuer_profiles`).
+## Tiến độ theo tuần
 
-## 2. Cấu trúc thư mục
+### Tuần 2 — Khởi tạo project & Màn hình đầu tiên
+- Khởi tạo kiến trúc `FE_Flutter` và `BE`, bộ theme/màu sắc chuẩn (`AppColors`, `AppTheme`), `DioClient`, `TokenStorage`, `AuthProvider`.
+- Dựng bộ màn hình khởi động & xác thực: **Splash**, **Welcome**, **Sign-in (Đăng nhập)**, **Sign-up (Đăng ký Khách hàng / Thợ Gara)**.
+- Khởi tạo Backend API (`/api/v1/health`, `/api/v1/auth`).
+
+### Tuần 3 — Dựng khung sườn điều hướng & Các màn hình chính trong app
+- **Khung sườn điều hướng (`CustomerShell`)**: Thanh điều hướng dưới (`NavigationBar`) 4 tab (*Khám phá*, *Xe của tôi*, *Lịch sử SOS*, *Tài khoản*) dùng `IndexedStack` giữ nguyên trạng thái khi chuyển tab.
+- **Màn hình Trang chủ / Khám phá (`CustomerHomeScreen`)**: Banner gọi cứu hộ khẩn cấp SOS 24/7, lưới chọn nhanh loại sự cố (tải từ API danh mục), danh sách đội cứu hộ & Gara nổi bật.
+- **Màn hình Quản lý phương tiện (`MyVehiclesScreen`)**: Hiển thị danh sách xe máy/ô tô, thêm/sửa/xóa phương tiện qua BottomSheet, đặt xe mặc định khi gọi SOS.
+- **Màn hình Lịch sử cứu hộ (`CustomerHistoryScreen`)**: Khung danh sách các chuyến cứu hộ kèm bộ lọc trạng thái (*Tất cả*, *Đang xử lý*, *Hoàn thành*, *Đã hủy*).
+- **Màn hình Tài khoản & Hồ sơ (`ProfileScreen`)**: Thông tin cá nhân, vai trò, BottomSheet cập nhật hồ sơ, đổi mật khẩu và đăng xuất.
+- **Backend mở rộng (`BE/`)**: Thêm các module API `/api/v1/users`, `/api/v1/vehicles`, `/api/v1/catalog` và bảng `vehicle_types`, `user_vehicles`, `incident_categories`, `service_pricings`.
+
+## Cấu trúc thư mục
 ```text
-CuuHoXe247_BaiTap2/
-├── BE/                         # Backend Node.js + Express + MySQL (Auth & Health)
+CuuHoXe247_App/
+├── BE/                         # Backend Node.js + Express + MySQL
 │   ├── src/
 │   │   ├── config/
-│   │   ├── controllers/
+│   │   ├── controllers/        # auth, user, vehicle, catalog
 │   │   ├── middlewares/
-│   │   ├── models/
+│   │   ├── models/             # User, RescuerProfile, VehicleType, UserVehicle, IncidentCategory, ServicePricing
 │   │   ├── routes/
 │   │   ├── services/
 │   │   ├── utils/
@@ -28,31 +35,28 @@ CuuHoXe247_BaiTap2/
 │   │   └── server.js
 │   ├── .env.example
 │   └── package.json
-└── FE_Flutter/                 # Frontend Flutter
-    ├── lib/
-    │   ├── core/               # Theme, Colors, Dio client, TokenStorage, Common widgets
-    │   ├── data/               # UserModel, RescuerProfileModel, AuthService
-    │   ├── features/
-    │   │   ├── auth/           # AuthProvider, Splash, Welcome, Login, Register
-    │   │   └── home/           # Màn hình sau đăng nhập (Placeholder Tuần 2)
-    │   └── main.dart
-    ├── test/
-    └── pubspec.yaml
+├── FE_Flutter/                 # Frontend Flutter
+│   ├── lib/
+│   │   ├── core/
+│   │   ├── data/               # models & services (auth, catalog, vehicle)
+│   │   ├── features/
+│   │   │   ├── auth/           # Splash, Welcome, Login, Register
+│   │   │   ├── customer/       # CustomerShell, Home, MyVehicles, History
+│   │   │   └── shared/         # ProfileScreen
+│   │   └── main.dart
+│   ├── test/
+│   └── pubspec.yaml
+└── docs/screenshots/           # Ảnh chụp các màn hình
 ```
 
-## 3. Hướng dẫn chạy nhanh
-### Backend (`BE/`)
-1. Tạo database từ `BE/src/database.sql` trong MySQL.
-2. Tạo file `BE/.env` từ `BE/.env.example` và điền thông tin MySQL.
-3. Chạy:
-   ```bash
-   cd BE
-   npm install
-   npm run dev
-   ```
-
-### Frontend (`FE_Flutter/`)
+## Hướng dẫn chạy
 ```bash
+# 1. Backend
+cd BE
+npm install
+npm run dev
+
+# 2. Frontend
 cd FE_Flutter
 flutter pub get
 flutter run

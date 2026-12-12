@@ -4,7 +4,7 @@ import 'core/theme/app_theme.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/screens/splash_screen.dart';
 import 'features/auth/screens/welcome_screen.dart';
-import 'features/home/home_placeholder_screen.dart';
+import 'features/customer/customer_shell.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +45,6 @@ class _AuthGate extends StatelessWidget {
       return const WelcomeScreen();
     }
 
-    return const HomePlaceholderScreen();
+    return const CustomerShell();
   }
 }

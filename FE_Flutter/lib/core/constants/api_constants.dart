@@ -12,10 +12,21 @@ class ApiConstants {
     return 'http://localhost:5000/api/v1';
   }
 
-  // Auth Endpoints (Tuần 2)
+  // Auth
   static const String register = '/auth/register';
   static const String login = '/auth/login';
   static const String me = '/auth/me';
   static const String changePassword = '/auth/change-password';
+
+  // Users
   static const String updateProfile = '/users/me';
+
+  // Vehicles
+  static const String vehicles = '/vehicles';
+
+  // Catalog
+  static const String vehicleTypes = '/catalog/vehicle-types';
+  static const String incidentCategories = '/catalog/incident-categories';
+  static const String pricings = '/catalog/pricings';
+  static const String estimatePrice = '/catalog/estimate-price';
 }
